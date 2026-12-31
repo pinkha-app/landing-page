@@ -14,6 +14,8 @@ interface Props {
   /** Optional OG image override. Defaults to /icons/bowl.png. */
   ogImage?: string;
   showNav?: boolean;
+  /** Follow the system colour scheme. Pages without it stay light. */
+  followsColorScheme?: boolean;
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   path = Astro.url.pathname,
   ogImage = "/og.png",
   showNav = true,
+  followsColorScheme = false,
 } = Astro.props;
 
 const siteOrigin = Astro.site?.origin ?? "https://pinkha.app";
@@ -58,7 +61,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class:list={[{ "follows-color-scheme": followsColorScheme }]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -81,6 +84,7 @@ const jsonLd = {
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/bowl.png" />
     <link rel="shortcut icon" href="/icons/bowl.png" />
     <meta name="apple-mobile-web-app-title" content="Pinkha" />
+    {followsColorScheme && <meta name="theme-color" content="#15100c" media="(prefers-color-scheme: dark)" />}
     <meta name="theme-color" content="#faf6f0" />
 
     <!-- Open Graph -->
