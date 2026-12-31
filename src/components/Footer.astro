@@ -17,6 +17,7 @@ const year = new Date().getFullYear();
       </div>
 
       <nav class="flex flex-wrap gap-6 justify-center">
+        <a href={localizePath("/updates", lang)} class="hover:text-clay-500 transition-colors">{t.updates}</a>
         <a href={localizePath("/privacy", lang)} class="hover:text-clay-500 transition-colors">{t.privacy}</a>
         <a href={localizePath("/terms", lang)} class="hover:text-clay-500 transition-colors">{t.terms}</a>
         <a
