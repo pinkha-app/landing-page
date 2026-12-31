@@ -1,0 +1,32 @@
+---
+// The history is written by the app (app/updates.json on its beta-test branch)
+// and read in the browser, so a new build shows up without redeploying the site.
+import Footer from "./Footer.astro";
+import Base from "../layouts/Base.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang).updates;
+---
+
+<Base title={t.metaTitle} description={t.metaDescription} followsColorScheme>
+  <main class="px-6 pt-24 pb-16 max-w-2xl mx-auto text-lg leading-relaxed">
+    <h1 class="font-serif text-4xl md:text-5xl font-medium text-ink-900 mb-4">{t.title}</h1>
+    <p class="mb-8">{t.intro}</p>
+
+    <div id="updates" data-lang={lang} data-copy={JSON.stringify(t)}>
+      <p data-state role="status">{t.loading}</p>
+    </div>
+    <noscript>
+      <style>#updates { display: none; }</style>
+      <p>{t.noScript}</p>
+    </noscript>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import { renderUpdates } from "../scripts/updates";
+  // Fires on first load and after every view transition.
+  document.addEventListener("astro:page-load", renderUpdates);
+</script>

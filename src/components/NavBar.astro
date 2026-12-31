@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, useTranslations, localizePath } from "../i18n/utils";
+import { getLangFromUrl, useTranslations, localizePath, barePath } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang).nav;
@@ -9,6 +9,9 @@ const homeHref = localizePath("/", lang);
 // Equivalents of the current page in each locale, for the switcher.
 const altEn = localizePath(Astro.url.pathname, "en");
 const altFr = localizePath(Astro.url.pathname, "fr");
+
+// The section anchors only exist on the home page.
+const anchorBase = barePath(Astro.url.pathname) === "/" ? "" : homeHref;
 
 const links = [
   {
@@ -51,7 +54,7 @@ const testflightUrl =
       <div class="nav-links">
         {
           links.map((l) => (
-            <a href={l.href} class="nav-link">
+            <a href={`${anchorBase}${l.href}`} class="nav-link">
               <span class="nav-link-bubble" aria-hidden="true" />
               <svg viewBox="0 0 24 24" fill="none" width="16" height="16" class="nav-icon" set:html={l.icon} />
               <span class="nav-label">{t[l.key]}</span>
