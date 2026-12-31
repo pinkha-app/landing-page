@@ -6,8 +6,8 @@ import { getLangFromUrl, useTranslations } from "../i18n/utils";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang).screens;
 
-// Placeholders — drop real PNGs into /public/screens/ named:
-// editor.png, book.png, library.png
+// The captures in /public/screens are the app's screen alone (no poster),
+// shown on the 3D iPhone of src/scripts/iphone.
 const shots = t.shots;
 ---
 
@@ -37,24 +37,10 @@ const shots = t.shots;
       {
         shots.map((s, i) => (
           <Reveal delay={i * 120}>
-          <figure class="group" style={`transform: rotate(${(i - 1) * 1.2}deg)`}>
-            <!-- iPhone-like frame -->
-            <div class="relative mx-auto max-w-[280px] aspect-[9/19.5] rounded-[2.5rem] bg-ink-900 p-3 shadow-[0_30px_60px_-20px_rgba(126,73,35,0.4)] transition-transform group-hover:rotate-0 group-hover:scale-[1.02]">
-              <!-- Dynamic Island stand-in -->
-              <div class="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-7 rounded-full bg-ink-900 z-10"></div>
-
-              <div class="w-full h-full rounded-[2rem] overflow-hidden bg-cream-100 relative flex items-center justify-center">
-                <img
-                  src={s.src}
-                  alt={s.caption}
-                  class="absolute inset-0 w-full h-full object-cover"
-                  onerror="this.style.display='none';"
-                />
-                <!-- placeholder fallback shows behind missing image -->
-                <span class="font-serif italic text-clay-300 text-lg">
-                  [ {s.label} ]
-                </span>
-              </div>
+          <figure>
+            <div class="phone" data-screen={s.src}>
+              <img class="phone-flat" src={s.src} alt={s.caption} width="880" height="1912" loading="lazy" />
+              <canvas class="phone-canvas" role="img" aria-label={s.caption}></canvas>
             </div>
 
             <figcaption class="mt-8 text-center">
@@ -75,3 +61,58 @@ const shots = t.shots;
     </div>
   </div>
 </section>
+
+<style>
+  /* Until WebGL has drawn, or without it, the flat capture stands in. */
+  .phone {
+    display: grid;
+    place-items: center;
+    margin: 0 auto;
+    width: min(19rem, 76vw);
+    aspect-ratio: 3 / 5;
+  }
+  .phone-flat,
+  .phone-canvas {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    transition: opacity 0.6s ease;
+  }
+  .phone-flat {
+    width: auto;
+    height: auto;
+    max-width: 66%;
+    max-height: 90%;
+    border-radius: 2rem;
+    box-shadow: 0 30px 60px -20px rgba(126, 73, 35, 0.4);
+  }
+  .phone-canvas {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    /* A vertical swipe still scrolls the page; a horizontal one spins. */
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .phone-canvas:active { cursor: grabbing; }
+  .phone:global(.is-live) .phone-canvas { opacity: 1; }
+  .phone:global(.is-live) .phone-flat { opacity: 0; }
+</style>
+
+<script>
+  import { mountPhone } from "../scripts/iphone/renderer";
+
+  let teardowns: (() => void)[] = [];
+  // Fires on first load and after every view transition.
+  document.addEventListener("astro:page-load", () => {
+    for (const phone of document.querySelectorAll<HTMLElement>("[data-screen]")) {
+      const canvas = phone.querySelector("canvas")!;
+      const teardown = mountPhone(canvas, phone.dataset.screen!, () => phone.classList.add("is-live"));
+      if (teardown) teardowns.push(teardown);
+    }
+  });
+  document.addEventListener("astro:before-swap", () => {
+    teardowns.forEach((teardown) => teardown());
+    teardowns = [];
+  });
+</script>
