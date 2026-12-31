@@ -1,0 +1,15 @@
+direction: down
+visit: "A visit to any English page\n/, /privacy, /terms" {class: person}
+cookie: "pinkha_lang cookie?\nset by the language switcher" {class: tool}
+bot: "A search engine crawler?" {class: tool}
+french: "IP in France, or French\nas the browser's first language?" {class: tool}
+en: "English page\nserved as is" {class: reader}
+fr: "French page\n307 to /fr/…" {class: source}
+visit -> cookie {class: arrow}
+cookie -> en: "en" {class: arrow}
+cookie -> fr: "fr" {class: arrow-gold}
+cookie -> bot: "none" {class: arrow}
+bot -> en: "yes" {class: arrow}
+bot -> french: "no" {class: arrow}
+french -> fr: "yes" {class: arrow-gold}
+french -> en: "no" {class: arrow}
