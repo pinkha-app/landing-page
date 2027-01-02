@@ -4,11 +4,11 @@ import Legal from "../layouts/Legal.astro";
 
 <Legal
   title="Privacy"
-  updated="June 22, 2026"
-  description="How Pinkha handles your data. Your notes stay on-device. The app sends only anonymous crash reports (Sentry); the website uses privacy-friendly, cookieless Vercel analytics."
+  updated="January 2, 2027"
+  description="How Pinkha handles your data. No Pinkha server receives your notes. The app sends only anonymous crash reports (Sentry); the website uses privacy-friendly, cookieless Vercel analytics."
 >
   <p>
-    Pinkha is <strong>local-first by design</strong>. Your notes, books, and shelves are stored exclusively on your device — they are never sent to a Pinkha server, because no Pinkha server exists.
+    Pinkha is <strong>local-first by design</strong>. Your notes, books, and shelves live on your device and, if you use iCloud, in your own iCloud Drive. They are never sent to a Pinkha server.
   </p>
 
   <h2>What data we collect</h2>
@@ -16,10 +16,25 @@ import Legal from "../layouts/Legal.astro";
     It helps to separate two things: the <strong>app</strong> and this <strong>website</strong>.
   </p>
   <p>
-    <strong>The app</strong> has no Pinkha account, no advertising tracker, and no in-app analytics SDK. Your notes never leave your device. The only thing it sends is anonymous crash diagnostics (below).
+    <strong>The app</strong> has no Pinkha account, no advertising tracker, and no in-app analytics SDK. It does use the network for the things described below: iCloud, link previews and web pictures, Bible verses, the optional Notion import, and anonymous crash diagnostics.
   </p>
   <p>
     <strong>This website</strong> (pinkha.app) uses privacy-friendly, cookieless analytics from Vercel to count visits and measure page speed (below). It can never see your notes — the app and the website are entirely separate.
+  </p>
+
+  <h2>iCloud Drive</h2>
+  <p>
+    When iCloud Drive is available, Pinkha saves automatic backups there, and your library itself if you keep it as files. Both go to <strong>your own</strong> iCloud Drive, under your Apple Account. We have no access to them, and Apple's handling of iCloud data applies. Without iCloud, they stay on your device.
+  </p>
+
+  <h2>Content loaded from the web</h2>
+  <ul>
+    <li><strong>Link previews</strong> (on by default): for an embedded link, the app fetches the title, image, and icon from that site (video thumbnails come from the video service's image server). You can turn this off in Settings → Writing.</li>
+    <li><strong>Web pictures</strong>: a picture or cover that is a web address is loaded from the server hosting it.</li>
+    <li><strong>Bible verse blocks</strong>: the passage is loaded from <a href="https://ontbible.com" target="_blank" rel="noopener noreferrer">ontbible.com</a>.</li>
+  </ul>
+  <p>
+    As with any web request, these servers can see your IP address and what was requested. The text of your notes is not sent to them.
   </p>
 
   <h2>Crash reports (Sentry)</h2>
@@ -29,10 +44,10 @@ import Legal from "../layouts/Legal.astro";
   <ul>
     <li>Crash stack traces and the iOS version at the time of the crash;</li>
     <li>Anonymous device model (e.g. <code>iPhone 17,1</code>);</li>
-    <li>Tracing of app-internal operations to identify slow paths.</li>
+    <li>App hangs, unexpected terminations, and errors, with the technical steps that led to them.</li>
   </ul>
   <p>
-    These reports never contain the content of your notes, your book entries, or any text you have typed. You can verify this in the source: see <a href="https://github.com/pinkha-app/pinkha/blob/master/app/Packages/PinkhaCore/Sources/PinkhaCore/Observability.swift" target="_blank" rel="noopener noreferrer">Observability.swift</a>.
+    These reports are not meant to contain your notes or anything you typed: file paths are stripped from error messages, and network requests (including your links) are not recorded. You can verify this in the source: see <a href="https://github.com/pinkha-app/pinkha/blob/app-store/app/Packages/PinkhaCore/Sources/PinkhaCore/Observability.swift" target="_blank" rel="noopener noreferrer">Observability.swift</a>.
   </p>
 
   <h2>Website analytics (Vercel)</h2>
@@ -60,11 +75,13 @@ import Legal from "../layouts/Legal.astro";
 
   <h2>Other imports (Bear, Craft)</h2>
   <p>
-    Bear and Craft imports are 100% local. You select a file from the iOS Files app, Pinkha reads it on-device, and converts it into pinkha notes. Nothing leaves your device.
+    Bear and Craft imports are 100% local. You select a file from the iOS Files app, Pinkha reads it on-device, and converts it into pinkha notes. The import itself sends nothing over the network.
   </p>
 
   <h2>Third-party services summary</h2>
   <ul>
+    <li><strong>Apple iCloud Drive</strong> (if available) — your own storage for backups and file libraries.</li>
+    <li><strong>Sites you embed or take pictures from</strong>, and <strong>ontbible.com</strong> (verse blocks) — ordinary web requests, no note content.</li>
     <li><strong>Sentry</strong> (app crash + performance) — anonymous, no note content.</li>
     <li><strong>Vercel</strong> (website hosting + analytics) — cookieless, country-level location, no note content.</li>
     <li><strong>Notion API</strong> (only if you import) — via our OAuth proxy, no token storage server-side.</li>
@@ -73,7 +90,7 @@ import Legal from "../layouts/Legal.astro";
 
   <h2>Your rights</h2>
   <p>
-    Because we do not store any personal data, there is nothing for us to delete or hand over. To stop all diagnostic reporting, uninstall the app.
+    We hold no account and none of your notes, so your content is yours to delete: in the app, and in your iCloud Drive for backups and file libraries. To stop all diagnostic reporting, uninstall the app.
   </p>
 
   <h2>Contact</h2>
