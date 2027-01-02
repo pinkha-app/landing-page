@@ -4,11 +4,11 @@ import Legal from "../../layouts/Legal.astro";
 
 <Legal
   title="Confidentialité"
-  updated="22 juin 2026"
-  description="Comment Pinkha traite vos données. Vos notes restent sur l'appareil. L'app n'envoie que des rapports de plantage anonymes (Sentry) ; le site utilise des analyses Vercel respectueuses de la vie privée, sans cookies."
+  updated="2 janvier 2027"
+  description="Comment Pinkha traite vos données. Aucun serveur Pinkha ne reçoit vos notes. L'app n'envoie que des rapports de plantage anonymes (Sentry) ; le site utilise des analyses Vercel respectueuses de la vie privée, sans cookies."
 >
   <p>
-    Pinkha est <strong>local-first par conception</strong>. Vos notes, livres et étagères sont stockés exclusivement sur votre appareil — ils ne sont jamais envoyés vers un serveur Pinkha, car aucun serveur Pinkha n'existe.
+    Pinkha est <strong>local-first par conception</strong>. Vos notes, livres et étagères vivent sur votre appareil et, si vous utilisez iCloud, dans votre propre iCloud Drive. Ils ne sont jamais envoyés vers un serveur Pinkha.
   </p>
 
   <h2>Quelles données nous collectons</h2>
@@ -16,10 +16,25 @@ import Legal from "../../layouts/Legal.astro";
     Il faut distinguer deux choses : l'<strong>app</strong> et ce <strong>site web</strong>.
   </p>
   <p>
-    <strong>L'app</strong> n'a pas de compte Pinkha, pas de traceur publicitaire et aucun SDK d'analyse intégré. Vos notes ne quittent jamais votre appareil. La seule chose qu'elle envoie, ce sont des diagnostics de plantage anonymes (ci-dessous).
+    <strong>L'app</strong> n'a pas de compte Pinkha, pas de traceur publicitaire et aucun SDK d'analyse intégré. Elle utilise le réseau pour ce qui est décrit ci-dessous : iCloud, les aperçus de liens et les images du web, les versets bibliques, l'import Notion (optionnel) et les diagnostics de plantage anonymes.
   </p>
   <p>
     <strong>Ce site</strong> (pinkha.app) utilise des analyses Vercel respectueuses de la vie privée et sans cookies, pour compter les visites et mesurer la vitesse des pages (ci-dessous). Il ne peut jamais voir vos notes — l'app et le site sont totalement séparés.
+  </p>
+
+  <h2>iCloud Drive</h2>
+  <p>
+    Quand iCloud Drive est disponible, Pinkha y enregistre les sauvegardes automatiques, ainsi que votre bibliothèque elle-même si vous la conservez en fichiers. Les deux vont dans <strong>votre propre</strong> iCloud Drive, sous votre compte Apple. Nous n'y avons pas accès, et le traitement des données iCloud par Apple s'applique. Sans iCloud, elles restent sur votre appareil.
+  </p>
+
+  <h2>Contenu chargé depuis le web</h2>
+  <ul>
+    <li><strong>Aperçus de liens</strong> (activés par défaut) : pour un lien intégré, l'app récupère le titre, l'image et l'icône auprès du site (les vignettes de vidéos viennent du serveur d'images du service vidéo). Vous pouvez les désactiver dans Réglages → Écriture.</li>
+    <li><strong>Images du web</strong> : une image ou une couverture qui est une adresse web est chargée depuis le serveur qui l'héberge.</li>
+    <li><strong>Blocs de versets bibliques</strong> : le passage est chargé depuis <a href="https://ontbible.com" target="_blank" rel="noopener noreferrer">ontbible.com</a>.</li>
+  </ul>
+  <p>
+    Comme pour toute requête web, ces serveurs peuvent voir votre adresse IP et ce qui est demandé. Le texte de vos notes ne leur est pas envoyé.
   </p>
 
   <h2>Rapports de plantage (Sentry)</h2>
@@ -29,10 +44,10 @@ import Legal from "../../layouts/Legal.astro";
   <ul>
     <li>Les traces de pile des plantages et la version d'iOS au moment du plantage ;</li>
     <li>Le modèle d'appareil anonyme (ex. <code>iPhone 17,1</code>) ;</li>
-    <li>Le traçage d'opérations internes à l'app pour repérer les chemins lents.</li>
+    <li>Les blocages de l'app, les arrêts inattendus et les erreurs, avec les étapes techniques qui y ont mené.</li>
   </ul>
   <p>
-    Ces rapports ne contiennent jamais le contenu de vos notes, vos entrées de livres, ni aucun texte que vous avez saisi. Vous pouvez le vérifier dans le code source : voir <a href="https://github.com/pinkha-app/pinkha/blob/master/app/Packages/PinkhaCore/Sources/PinkhaCore/Observability.swift" target="_blank" rel="noopener noreferrer">Observability.swift</a>.
+    Ces rapports ne sont pas destinés à contenir vos notes ni ce que vous avez saisi : les chemins de fichiers sont retirés des messages d'erreur, et les requêtes réseau (dont vos liens) ne sont pas enregistrées. Vous pouvez le vérifier dans le code source : voir <a href="https://github.com/pinkha-app/pinkha/blob/app-store/app/Packages/PinkhaCore/Sources/PinkhaCore/Observability.swift" target="_blank" rel="noopener noreferrer">Observability.swift</a>.
   </p>
 
   <h2>Analyses du site (Vercel)</h2>
@@ -60,11 +75,13 @@ import Legal from "../../layouts/Legal.astro";
 
   <h2>Autres imports (Bear, Craft)</h2>
   <p>
-    Les imports Bear et Craft sont 100 % locaux. Vous sélectionnez un fichier depuis l'app Fichiers d'iOS, Pinkha le lit sur l'appareil et le convertit en notes pinkha. Rien ne quitte votre appareil.
+    Les imports Bear et Craft sont 100 % locaux. Vous sélectionnez un fichier depuis l'app Fichiers d'iOS, Pinkha le lit sur l'appareil et le convertit en notes pinkha. L'import lui-même n'envoie rien sur le réseau.
   </p>
 
   <h2>Récapitulatif des services tiers</h2>
   <ul>
+    <li><strong>Apple iCloud Drive</strong> (s'il est disponible) — votre propre stockage pour les sauvegardes et les bibliothèques en fichiers.</li>
+    <li><strong>Les sites dont vous intégrez un lien ou une image</strong>, et <strong>ontbible.com</strong> (versets) — requêtes web ordinaires, aucun contenu de note.</li>
     <li><strong>Sentry</strong> (plantages app + performance) — anonyme, aucun contenu de note.</li>
     <li><strong>Vercel</strong> (hébergement du site + analyses) — sans cookies, localisation au niveau du pays, aucun contenu de note.</li>
     <li><strong>API Notion</strong> (uniquement si vous importez) — via notre proxy OAuth, aucun stockage de jeton côté serveur.</li>
@@ -73,7 +90,7 @@ import Legal from "../../layouts/Legal.astro";
 
   <h2>Vos droits</h2>
   <p>
-    Comme nous ne stockons aucune donnée personnelle, il n'y a rien à supprimer ni à vous transmettre. Pour cesser tout rapport de diagnostic, désinstallez l'app.
+    Nous ne détenons ni compte ni aucune de vos notes : c'est à vous de supprimer votre contenu, dans l'app, et dans votre iCloud Drive pour les sauvegardes et les bibliothèques en fichiers. Pour cesser tout rapport de diagnostic, désinstallez l'app.
   </p>
 
   <h2>Contact</h2>
